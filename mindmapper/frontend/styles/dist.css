@@ -8,8 +8,9 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --text-9xl: 8rem;
-    --text-9xl--line-height: 1;
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
+    --font-weight-black: 900;
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
   }
@@ -166,25 +167,138 @@
   .static {
     position: static;
   }
+  .m-\[8vh\] {
+    margin: 8vh;
+  }
+  .mx-\[5vw\] {
+    margin-inline: 5vw;
+  }
+  .mx-\[10vw\] {
+    margin-inline: 10vw;
+  }
+  .mx-\[15vw\] {
+    margin-inline: 15vw;
+  }
+  .mx-\[20vw\] {
+    margin-inline: 20vw;
+  }
+  .mx-\[30vw\] {
+    margin-inline: 30vw;
+  }
+  .my-\[1vh\] {
+    margin-block: 1vh;
+  }
+  .my-\[2vh\] {
+    margin-block: 2vh;
+  }
   .my-\[5vh\] {
     margin-block: 5vh;
+  }
+  .my-\[8vh\] {
+    margin-block: 8vh;
+  }
+  .my-\[10vh\] {
+    margin-block: 10vh;
+  }
+  .my-\[15vh\] {
+    margin-block: 15vh;
+  }
+  .my-\[20vw\] {
+    margin-block: 20vw;
+  }
+  .my-\[30vh\] {
+    margin-block: 30vh;
   }
   .my-\[40vh\] {
     margin-block: 40vh;
   }
+  .mt-\[5vh\] {
+    margin-top: 5vh;
+  }
+  .mt-\[15vh\] {
+    margin-top: 15vh;
+  }
+  .mb-\[5vh\] {
+    margin-bottom: 5vh;
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
   .w-fit {
     width: fit-content;
+  }
+  .flex-col {
+    flex-direction: column;
   }
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-b-2 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 2px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .px-\[1vw\] {
+    padding-inline: 1vw;
+  }
+  .px-\[2vw\] {
+    padding-inline: 2vw;
+  }
+  .px-\[3vw\] {
+    padding-inline: 3vw;
+  }
+  .px-\[5vw\] {
+    padding-inline: 5vw;
+  }
+  .px-\[20vw\] {
+    padding-inline: 20vw;
+  }
+  .py-\[1vh\] {
+    padding-block: 1vh;
+  }
+  .py-\[2vh\] {
+    padding-block: 2vh;
+  }
+  .py-\[3vh\] {
+    padding-block: 3vh;
+  }
+  .py-\[5vh\] {
+    padding-block: 5vh;
+  }
+  .pb-\[1vh\] {
+    padding-bottom: 1vh;
+  }
+  .pb-\[2vh\] {
+    padding-bottom: 2vh;
+  }
   .text-center {
     text-align: center;
   }
-  .text-9xl {
-    font-size: var(--text-9xl);
-    line-height: var(--tw-leading, var(--text-9xl--line-height));
+  .text-4xl {
+    font-size: var(--text-4xl);
+    line-height: var(--tw-leading, var(--text-4xl--line-height));
+  }
+  .font-black {
+    --tw-font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-black);
+  }
+  .uppercase {
+    text-transform: uppercase;
   }
 }
 * {
@@ -208,6 +322,20 @@ h1 {
   font-family: "Arial black", Arial, "Helvetica Neue", Helvetica, sans-serif;
   letter-spacing: -5%;
   word-spacing: -10%;
+}
+.link:hover, button:hover {
+  cursor: pointer;
+  animation: prime-button 1s forwards;
+}
+@keyframes prime-button {
+  0% {
+    transform: scale(1);
+    opacity: 100%;
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 60%;
+  }
 }
 .navbar {
   display: flex;
@@ -263,7 +391,7 @@ h1 {
   padding: 0 3%;
   gap: 7%;
 }
-.navbar-functions button {
+.navbar-functions a {
   font-size: 14px;
   padding: 0 5%;
   background-color: black;
@@ -278,10 +406,12 @@ h1 {
   position: relative;
   top: 5vh;
   right: 10px;
-  background-color: #BEBEBE;
+  background-color: #F9F9F9;
   padding: 0 2%;
   display: none;
-  font-weight: 700;
+  font-weight: 900;
+  text-transform: uppercase;
+  border: 2px solid black;
 }
 .navbar .drop-down-navbar-links.show {
   display: block;
@@ -292,6 +422,10 @@ h1 {
   }
   .navbar #collapse-button {
     display: inline;
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 900;
+    box-shadow: 2px 2px 3px #5F5F5F;
   }
   .navbar h4 {
     font-size: 12px;
@@ -301,7 +435,7 @@ h1 {
     padding: 0 3%;
   }
   .navbar .title {
-    font-size: 8px;
+    font-size: 10px;
   }
 }
 @property --tw-border-style {
@@ -309,10 +443,15 @@ h1 {
   inherits: false;
   initial-value: solid;
 }
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
       --tw-border-style: solid;
+      --tw-font-weight: initial;
     }
   }
 }

@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block body %}
+    <main>
+        <div id="login-form" class="border mt-[15vh] mb-[5vh] mx-[30vw] py-[3vh] px-[3vw]">
+            <h1 class="text-4xl pb-[1vh] border-b-2 text-center">Log In</h1>
+            <form class="flex flex-col mt-[5vh]" method="post" onSubmit="handleLogin(event)" action="{% url 'authorise_login' %}">
+                {% csrf_token %}
+                <div class="form-group my-[1vh]">
+                    <input autofocus id="username-input" class="form-control uppercase font-black" type="text" name="username" placeholder="Username">
+                </div>
+                <div class="form-group my-[1vh]">
+                    <input id="password-input" class="form-control uppercase font-black" type="password" name="password" placeholder="Password">
+                </div>
+                <button id="login-button" class="w-fit mt-[5vh] px-[1vw] py-[1vh] uppercase font-black border" type="submit" value="Login">Log In</button>
+            </form>
+        </div>
+        <div id="error-text-box" class="mx-[30vw] uppercase border text-center font-black">
+                {% for message in messages %}
+                    <p>
+                        {{ message }}
+                    </p>
+                {% endfor %}
+        </div>
+    </main>
+    <script  src="{% static 'scripts/loginPageFunctionality.js' %}"></script>
+{% endblock %}
