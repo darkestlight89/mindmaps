@@ -20,14 +20,15 @@ def index(request):
     return render(request, 'index.html')
 
 def load(request):
-    return render(request, 'load.html')
+    if request.user.is_authenticated: 
+        return render(request, 'load.html')
+    return HttpResponseRedirect(reverse("login"))
 
 def how_it_works(request):
     return render(request, 'how-it-works.html')
 
 # Renamed to prevent overshadowing of predefined django login function
 def user_login(request):
-
     return render(request, 'login.html')
 
 #API
@@ -52,7 +53,7 @@ def user_logout(request):
     #Clear any previous messages by iterating over them
     storage = get_messages(request)
     list(storage)
-    
+
     return HttpResponseRedirect(reverse("index"))
 
 @api_view(['GET'])

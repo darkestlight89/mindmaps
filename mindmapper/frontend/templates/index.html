@@ -1,6 +1,10 @@
 {% extends "layout.html" %}
+{% load static %}
 {% block body %}
-    <main id="whiteboard">
-        <h1 class="text-4xl border mx-[30vw] my-[40vh] text-center">Home - Click Here to Start</h1>
+    <main id="whiteboard" class="flex border border-red-500 flex-col mt-[20vh] w-[100vw] h-fit px-[5vw] gap-[20vw]">
+        <div id="get-started-link" class="get-started-container w-full h-[40vh] text-4xl link relative border text-center">
+            <h1 class="w-full h-full border-5">Home - Click Here to Start</h1>
+        </div>
     </main>
+    <script src="{% static 'scripts/mindmapsFunctionality.js' %}"></script>
 {% endblock %}

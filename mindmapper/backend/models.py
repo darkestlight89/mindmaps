@@ -11,6 +11,9 @@ class User(AbstractUser):
 class Mindmap(models.Model):
     title = models.CharField(max_length=200)
 
+    def __str__(self):
+            return f"{self.title}"
+
 class Node(models.Model):
     title = models.CharField(max_length=200, blank=True, null=True)
     body = models.TextField(blank=True, null=True)
